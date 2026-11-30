@@ -687,3 +687,8 @@ body {
   outline: 2px solid #bfa4f3;
   outline-offset: 2px;
 }
+
+/* Remove-from-playlist button on song rows */
+.remove-btn {
+  font-size: 16px;
+}

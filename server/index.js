@@ -13,16 +13,20 @@ const pool = new Pool({
   user: "postgres",
   host: "localhost",
   database: "ChoppedifyDB",
-  password: config.dbPassword,
+  password: "Mario498",
   port: 5432,
 });
 
 app.use(cors({ origin: "http://localhost:3000", credentials: true }));
 app.use(session({
-  secret: config.sessionSecret,
-  resave: false,
-  saveUninitialized: false,
-  cookie: { secure: false }
+    secret: 'false',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: false,
+        httpOnly: true,
+        maxAge: 24 * 60 * 60 * 1000
+    }
 }));
 app.use(express.json());
 

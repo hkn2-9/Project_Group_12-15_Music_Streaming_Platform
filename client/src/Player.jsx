@@ -27,6 +27,7 @@ function Player({
   onPlayed,
   onToggleLibrary,
   onTogglePlaylist,
+  onRemoveFromPlaylist,
   onCreatePlaylist,
 }) {
   const [current, setCurrent] = useState(null);
@@ -143,6 +144,19 @@ function Player({
             >
               {isSaved(t) ? "♥" : "♡"}
             </button>
+            {onRemoveFromPlaylist && (
+              <button
+                className="heart-btn remove-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRemoveFromPlaylist(t);
+                }}
+                aria-label={`Remove ${t.title} from ${listTitle}`}
+                title="Remove from this playlist"
+              >
+                ✕
+              </button>
+            )}
           </li>
         ))}
       </ul>

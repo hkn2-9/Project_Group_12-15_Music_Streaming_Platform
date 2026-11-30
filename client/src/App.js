@@ -83,6 +83,13 @@ function App() {
       )
     );
 
+  const removeFromPlaylist = (playlistId, track) =>
+    setPlaylists((prev) =>
+      prev.map((p) =>
+        p.id === playlistId ? { ...p, trackIds: p.trackIds.filter((id) => id !== track.id) } : p
+      )
+    );
+
   const deletePlaylist = (id) => {
     setPlaylists((prev) => prev.filter((p) => p.id !== id));
     if (openPlaylistId === id) setOpenPlaylistId(null);
@@ -126,6 +133,9 @@ function App() {
           onPlayed={handlePlayed}
           onToggleLibrary={toggleLibrary}
           onTogglePlaylist={togglePlaylistTrack}
+          onRemoveFromPlaylist={
+            openPlaylist ? (track) => removeFromPlaylist(openPlaylist.id, track) : null
+          }
           onCreatePlaylist={createPlaylist}
         />
       </main>
