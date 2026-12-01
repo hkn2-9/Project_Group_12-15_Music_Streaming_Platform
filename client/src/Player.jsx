@@ -33,6 +33,8 @@ function Player({
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef(null);
 
   const playTrack = async (track) => {
@@ -85,6 +87,17 @@ function Player({
     audioRef.current.currentTime = Number(e.target.value);
   };
 
+  const changeVolume = (e) => {
+    const newVolume = Number(e.target.value);
+   setVolume(newVolume);
+    audioRef.current.volume = newVolume;
+  };
+
+  const toggleMute = () => {
+    const audio = audioRef.current;
+    audio.muted = !audio.muted;
+    setIsMuted(audio.muted);
+  };
   const isSaved = (track) => library.includes(track.id);
 
   const addMenu = (track) => (
@@ -220,6 +233,28 @@ function Player({
             <span>{formatTime(duration)}</span>
           </div>
         </div>
+        <div className="volume-control">
+          <button
+            type="button"
+            className="volume-button"
+            onClick={toggleMute}
+            aria-label={isMuted ? "Unmute" : "Mute"}
+          >
+            {isMuted ? "🔇" : "🔊"}
+          </button>
+          
+            <input
+            type="range"
+            className="volume-slider"
+            min="0"
+            max="1"
+            step="0.01"
+            value={volume}
+            onChange={changeVolume}
+            aria-label="Volume"
+          />
+            <span>{Math.round(volume * 100)}%</span>
+        </div>
       </div>
 
       {current && <Reviews track={current} />}
@@ -234,6 +269,7 @@ function Player({
       />
     </div>
   );
+
 }
 
 export default Player;

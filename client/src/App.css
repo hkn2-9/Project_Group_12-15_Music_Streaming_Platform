@@ -426,7 +426,7 @@ body {
 }
 
 .sidebar-item.active .sidebar-title {
-  color: #bfa4f3;
+  color: lch(72.29% 44.07 305.45);
 }
 
 .sidebar-title,
@@ -686,4 +686,43 @@ body {
 .list-play:focus-visible {
   outline: 2px solid #bfa4f3;
   outline-offset: 2px;
+}
+
+.volume-slider {
+  accent-color: #bfa4f3;
+  cursor: pointer;
+}
+
+.volume-button {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .controls {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .volume-slider {
+    flex: 1;
+    max-width: 180px;
+  }
+
+  .now-playing {
+    width: 100%;
+    min-width: 0;
+  }
 }
