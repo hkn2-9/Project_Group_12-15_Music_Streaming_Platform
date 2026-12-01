@@ -1,0 +1,62 @@
+.welcome-page {
+  background: radial-gradient(ellipse at center, #000000 50%, #160f20 85%, #493568 250%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.welcome-card {
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.welcome-logo {
+  width: 160px;
+  height: auto;
+}
+
+.welcome-title {
+  color: #bfa4f3;
+  font-size: 48px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px rgba(191, 164, 243, 0.4);
+  margin: 0 0 16px;
+}
+
+.welcome-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.welcome-btn.primary {
+  background: #bfa4f3;
+  color: #000;
+  border: none;
+}
+
+.welcome-btn.secondary {
+  background: transparent;
+  color: #bfa4f3;
+  border: 1px solid #bfa4f3;
+}
+
+.welcome-guest {
+  background: none;
+  border: none;
+  color: #9a8ab8;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 8px;
+}
